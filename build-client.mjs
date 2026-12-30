@@ -17,4 +17,4 @@ await build({
   logLevel: 'info'
 });
 
-console.log('ECL three-avatar install icons and browser bundle built.');
+console.log('Emma Louise two-avatar install icons and browser bundle built.');
