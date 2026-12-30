@@ -200,7 +200,8 @@ export function registerMediaRoutes(app){
     const genre=clean(req.body?.genre,35)||'Pop';
     const previousTitle=kind==='clip'?clean(req.body?.previousTitle,100):'';
     const previousText=kind==='clip'?clean(req.body?.previousText,650):'';
-    const words=(Array.isArray(req.body?.words)?req.body.words:[]).slice(0,24)
+    // Song keeps its existing 24-word limit; only Clip expands to 40 Talk words.
+    const words=(Array.isArray(req.body?.words)?req.body.words:[]).slice(0,kind==='clip'?40:24)
       .map(x=>({word:clean(x?.word,55),english:clean(x?.english,90)}))
       .filter(x=>x.word&&x.english);
     if(words.length<1)return res.status(400).json({error:'Learn words in Talk first.'});
@@ -237,8 +238,8 @@ export function registerMediaRoutes(app){
           language==='fr'?
             'FRANÇAIS UNIQUEMENT: chaque phrase, titre, transition et expression doit être entièrement en français. Aucune phrase anglaise ou néerlandaise.':
             'ENGLISH ONLY: every sentence must be fully in English, without Dutch or French.',
-        'Write one calm, very simple, natural monologue of about 85–100 words, across 11–15 SHORT sentences, for a slow one-minute learning clip. Do not exceed 110 words.',
-        'Use as many selected vocabulary words as fit naturally. Prioritize correct simple language and a connected story over forcing every word into one clip.',
+        'Write one calm, simple, natural monologue of 94–102 words (acceptable 88–108) in 11–15 short, complete sentences, paced for approximately 60 seconds at a relaxed 95–110 spoken words per minute including gentle sentence pauses.',
+        'The provided 40 words are a RANDOM LEARNING POOL, not 40 mandatory words. Naturally weave 15–24 of them into this one-minute story when possible. NEVER force all 40 into the script, repeat them as a list, or lengthen the story just to include them.',
         'The vocabulary list contains words ONLY in the selected language; never translate the words in this output.',
         'Do NOT add translations, examples in another language, bilingual dialogue, explanations, commentary, headings inside text, markdown, labels or stage directions.',
         'Write one completely fresh story on the supplied theme.',
@@ -256,7 +257,7 @@ export function registerMediaRoutes(app){
             'Use fully English sentences throughout, converting Dutch/French sentences to English.',
         'The title also must be in the requested target language.',
         'Be especially suspicious of hidden English sentences in the middle and the final paragraph.',
-        'Keep one calm, coherent, natural speech of 85–100 words (acceptable range 75–110), each sentence short and easy for an A2/B1 learner. Do not make it a long fast recital.',
+        'Keep one calm, coherent, natural speech of 94–102 words (acceptable range 88–108), with 11–15 short A2/B1 sentences. This should fill approximately one minute at a relaxed speaking pace. Never add filler or long silence instructions.',
         'NEVER provide English translations or bilingual content in this step.',
         'Return STRICT JSON {"title":"corrected title","text":"corrected full monologue","checkedLanguage":"'+language+'","valid":true}.',
         'Only set valid true after the entire title and text have been corrected into the required language.'
@@ -278,7 +279,7 @@ export function registerMediaRoutes(app){
         const count=clipTokens(text).length;
         const problems=[...foreignSentences(text,language),...foreignSentences(title,language)];
         if(edited.checkedLanguage===language&&edited.valid===true&&
-          count>=75&&count<=110&&title.length>=4&&problems.length===0){
+          count>=88&&count<=108&&title.length>=4&&problems.length===0){
           verified={title,text};break;
         }
         console.warn('Rejected mixed-language Clip script:',{
@@ -288,7 +289,7 @@ export function registerMediaRoutes(app){
       }
       if(!verified){
         return res.status(422).json({error:
-          'The script failed the '+LANG[language]+' language check. Nothing was saved or sent to the avatar. Press Prepare to retry.'});
+          'The script failed the '+LANG[language]+' language or one-minute length check. Nothing was saved or sent to the avatar. Press Prepare to retry.'});
       }
       const originals=clipSentences(verified.text);
       // Phase 3: only AFTER the target script passes the language audit,
