@@ -1,7 +1,7 @@
 {
-  "name": "ECL — Emma, Charlotte & Louis",
-  "short_name": "ECL",
-  "description": "ECL: learn French, Flemish and English with three live Anam conversation companions — Emma, Charlotte and Louis.",
+  "name": "Emma Louise",
+  "short_name": "Emma Louise",
+  "description": "Learn Dutch, French and English with Emma and Louis through live video conversation, vocabulary slides and saved clips.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -10,13 +10,13 @@
   "theme_color": "#fcfbf7",
   "icons": [
     {
-      "src": "/icon-192.png?v=ecl-20261027",
+      "src": "/icon-192.png?v=emma-louise-v71",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png?v=ecl-20261027",
+      "src": "/icon-512.png?v=emma-louise-v71",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
