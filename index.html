@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#F7F6FC" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="ECL" />
+  <meta name="apple-mobile-web-app-title" content="Emma Louise" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="/manifest.webmanifest?v=ecl-20261027" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ecl-20261027" />
-  <link rel="icon" type="image/png" href="/favicon-64.png?v=ecl-20261027" />
-  <title>ECL — Emma, Charlotte &amp; Louis</title>
-  <link rel="stylesheet" href="/styles.css?v=ecl-photo-articles-v70-20261102" />
+  <link rel="manifest" href="/manifest.webmanifest?v=emma-louise-v71" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=emma-louise-v71" />
+  <link rel="icon" type="image/png" href="/favicon-64.png?v=emma-louise-v71" />
+  <title>Emma Louise — Language Practice</title>
+  <link rel="stylesheet" href="/styles.css?v=emma-louise-v71-20261230" />
   <link rel="stylesheet" href="/theplatform-editorial.css?v=ecl-editorial-v72" />
 </head>
 <body>
@@ -32,19 +32,16 @@
         <button id="installButton" class="text-button" type="button" hidden>Install</button>
         <button id="settingsButton" class="icon-button" aria-label="Settings">•••</button>
       </div>
-      <nav id="studyNav" class="study-nav" aria-label="ECL learning sections">
+      <nav id="studyNav" class="study-nav" aria-label="Emma Louise learning sections">
         <button id="talkTab" class="study-nav-button selected" type="button" data-page="talk" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>Talk</button>
         <button id="slideTab" class="study-nav-button" type="button" data-page="slide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 12 3-3 4 3-4 3M16 9h2"/></svg>Slide</button>
-        <button id="newsTab" class="study-nav-button" type="button" data-page="news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h4M7 16h10M14 12h3"/></svg>Articles</button>
-        <button id="songTab" class="study-nav-button" type="button" data-page="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 2-2 3-4 3s-3-1-3-2 1-3 4-3c1 0 2 0 3 2Zm12-2c0 2-2 3-4 3s-3-1-3-2 1-3 4-3c1 0 2 0 3 2Z"/></svg>Song</button>
         <button id="clipsTab" class="study-nav-button" type="button" data-page="clips"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3M7 9h5M7 13h5"/></svg>Clips</button>
       </nav>
 
-      <div class="center-brand ecl-brand" aria-label="ECL language companions">
-        <span class="ecl-wordmark">ECL</span>
+      <div class="center-brand ecl-brand" aria-label="Emma Louise language companions">
+        <span class="ecl-wordmark">Emma Louise</span>
         <div id="personaPicker" class="persona-picker" role="group" aria-label="Choose avatar">
           <button class="persona-select active" type="button" data-persona="emma" aria-pressed="true">Emma</button>
-          <button class="persona-select" type="button" data-persona="charlotte" aria-pressed="false">Charlotte</button>
           <button class="persona-select" type="button" data-persona="louis" aria-pressed="false">Louis</button>
         </div>
       </div>
@@ -71,16 +68,6 @@
       </select>
       <span class="topic-strip-caption" id="topicCaption">Free conversation</span>
     </div>
-    <div class="conversation-provider-strip" id="conversationProvider" role="group" aria-label="Choose conversation connection">
-      <button id="providerVideoButton" class="provider-choice active" type="button" data-provider="video" aria-pressed="true">
-        <span class="provider-emoji" aria-hidden="true">◉</span> Video + Voice
-      </button>
-      <button id="providerVoiceButton" class="provider-choice" type="button" data-provider="voice" aria-pressed="false">
-        <span class="provider-emoji" aria-hidden="true">♫</span> Voice Only
-      </button>
-      <span class="provider-note" id="providerNote">Anam avatar &amp; voice</span>
-    </div>
-
     <div id="talkToolsStrip" class="talk-tools-strip" aria-label="Talk history and vocabulary">
       <span class="talk-tools-title">TALK</span>
       <div class="talk-tools-actions">
@@ -138,7 +125,7 @@
             <div class="live-exchange-label">LIVE CONVERSATION</div>
             <div class="live-exchange-actions">
               <button id="tipButton" class="audio-replay-button live-tip-button" type="button" aria-label="Show a suggested answer" aria-controls="tipPanel" aria-expanded="false" title="Suggested answer">Tip</button>
-              <button id="liveReplayButton" class="audio-replay-button live-audio-replay" type="button" aria-label="Replay Camille sentence" title="Replay Camille sentence">🎧</button>
+              <button id="liveReplayButton" class="audio-replay-button live-audio-replay" type="button" aria-label="Replay sentence" title="Replay sentence">🎧</button>
             </div>
           </div>
 
@@ -220,7 +207,7 @@
             <button id="endButton" class="end-button" disabled>End</button>
           </div>
 
-          <div id="modeHint" class="hint">Speak or type in Dutch or English. Camille always answers in Dutch.</div>
+          <div id="modeHint" class="hint">Speak in Dutch or choose a reply.</div>
 
           <form id="typeComposer" class="type-composer" hidden>
             <input id="typeInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="Write in Dutch or English…" aria-label="Write to Camille" />
@@ -229,7 +216,6 @@
 
           <div class="interaction-mode-bar" role="group" aria-label="Conversation input mode">
             <button id="speakModeButton" class="interaction-mode-button" type="button" data-mode="speak" aria-pressed="true">Speak</button>
-            <button id="typeModeButton" class="interaction-mode-button" type="button" data-mode="type" aria-pressed="false">Type</button>
             <button id="buttonModeButton" class="interaction-mode-button" type="button" data-mode="button" aria-pressed="false">Button</button>
           </div>
 
@@ -498,7 +484,7 @@
   <dialog id="installDialog">
     <div class="settings-card install-card">
       <div class="eyebrow">INSTALL</div>
-      <h2>ECL on your phone</h2>
+      <h2>Emma Louise on your phone</h2>
       <div id="iosInstallHelp" class="install-help">
         <p><strong>iPhone / iPad:</strong></p>
         <p>In Safari: Share → <strong>Add to Home Screen</strong> → Add.</p>
@@ -513,7 +499,7 @@
   <dialog id="settingsDialog">
     <form method="dialog" class="settings-card">
       <div class="eyebrow">SETTINGS</div>
-      <h2>ECL settings</h2>
+      <h2>Emma Louise settings</h2>
       <label>
         Correction level
         <select id="correctionLevel">
@@ -531,6 +517,6 @@
     </form>
   </dialog>
 
-  <script src="/app.bundle.js?v=ecl-photo-articles-v70-20261102" type="module"></script>
+  <script src="/app.bundle.js?v=emma-louise-v71-20261230" type="module"></script>
 </body>
 </html>
