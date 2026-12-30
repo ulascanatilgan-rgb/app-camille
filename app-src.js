@@ -108,12 +108,16 @@ const TOPIC_KEY = 'ecl.selectedTopic.v1';
 const CHOICE_MODE_KEY = 'camille.choiceMode.v1';
 const INPUT_MODE_KEY = 'camille.inputMode.v1';
 const PERSONA_KEY = 'ecl.selectedPersona.v1';
+// Keep Charlotte's name solely for accurate labels in saved historical sessions.
 const PERSONA_NAMES = Object.freeze({emma:'Emma',charlotte:'Charlotte',louis:'Louis'});
+const AVAILABLE_PERSONAS = new Set(['emma','louis']);
 const storedPersona = localStorage.getItem(PERSONA_KEY);
-let selectedPersona = Object.hasOwn(PERSONA_NAMES,storedPersona) ? storedPersona : 'emma';
+let selectedPersona = AVAILABLE_PERSONAS.has(storedPersona) ? storedPersona : 'emma';
 let switchingPersona = false;
 const PROVIDER_KEY = 'ecl.connectionMode.v1';
-let selectedProvider = localStorage.getItem(PROVIDER_KEY)==='voice' ? 'voice' : 'video';
+// Emma Louise always uses Anam video + voice. Do not rewrite old
+// provider preferences or historical Voice Only records.
+let selectedProvider = 'video';
 let switchingProvider = false;
 let voiceSession = null;
 let handoffContext = '';
@@ -156,7 +160,9 @@ let popAudioContext = null;
 let userTranslationSeq = 0;
 let lastUserTranslationAt = 0;
 const savedInputMode = localStorage.getItem(INPUT_MODE_KEY);
-let interactionMode = ['speak', 'type', 'button'].includes(savedInputMode)
+// Existing Type preference is migrated in memory to Speak; its saved value
+// and previously typed conversation history are left untouched.
+let interactionMode = ['speak','button'].includes(savedInputMode)
   ? savedInputMode
   : (localStorage.getItem(CHOICE_MODE_KEY) === 'true' ? 'button' : 'speak');
 let choiceModeEnabled = interactionMode === 'button';
@@ -1043,7 +1049,6 @@ function updateTypeModeLayout() {
 function updateInteractionModeUi() {
   const buttons = [
     [speakModeButton, 'speak'],
-    [typeModeButton, 'type'],
     [buttonModeButton, 'button']
   ];
 
@@ -1119,7 +1124,7 @@ function syncRecentConversationContext() {
 }
 
 function setInteractionMode(mode) {
-  if (!['speak', 'type', 'button'].includes(mode)) return;
+  if (!['speak', 'button'].includes(mode)) return;
   interactionMode = mode;
   choiceModeEnabled = mode === 'button';
   localStorage.setItem(INPUT_MODE_KEY, mode);
@@ -2534,7 +2539,7 @@ async function connectVoiceOnly() {
 }
 
 async function connect() {
-  if (selectedProvider==='voice') return connectVoiceOnly();
+  // Voice Only cannot be selected in the simplified app.
   if (connected || connecting) return;
 
   const epoch=++connectionEpoch;
@@ -2732,7 +2737,7 @@ micButton.addEventListener('click', () => {
 });
 
 async function choosePersona(key) {
-  if(!Object.hasOwn(PERSONA_NAMES,key) || selectedPersona===key || switchingPersona || connecting) return;
+  if(!AVAILABLE_PERSONAS.has(key) || selectedPersona===key || switchingPersona || connecting) return;
   switchingPersona = true;
   // update button states without replacing any current video stream
   for(const b of personaButtons)b.disabled=true;
@@ -2749,44 +2754,13 @@ async function choosePersona(key) {
     updatePersonaUi();
   }
 }
-document.getElementById('conversationProvider')?.addEventListener('click', async event=>{
-  const button=event.target.closest('button[data-provider]');
-  if(!button)return;
-  const next=button.dataset.provider;
-  if(!['video','voice'].includes(next) || next===selectedProvider ||
-      switchingProvider || connecting || switchingPersona)return;
-  switchingProvider=true;
-  updateProviderUi();
-  const wasLive=connected||Boolean(anamClient)||Boolean(voiceSession);
-  const continuity=currentMessages.filter(x=>x?.content?.trim()).slice(-8)
-    .map(x=>(normalizedRole(x.role)==='user'?'Learner':personaName())+': '+x.content.trim()).join('\\n');
-  try {
-    if(wasLive)await disconnect();
-    selectedProvider=next;
-    localStorage.setItem(PROVIDER_KEY,next);
-    handoffContext=continuity.slice(-1800);
-    setAvatarLive(false);
-    updateProviderUi();
-    updatePersonaUi();
-    primeButtonChoices();
-    if(wasLive)await connect();
-  } catch(error) {
-    console.warn('Could not switch ECL voice mode',error);
-    setStatus('Could not change mode');
-  } finally {
-    switchingProvider=false;
-    updateProviderUi();
-  }
-});
 
 personaPicker?.addEventListener('click',event=>{
   const button=event.target.closest('button[data-persona]');
   if(button && personaPicker.contains(button)) choosePersona(button.dataset.persona);
 });
 
-typeToggle?.addEventListener('click', () => setInteractionMode('type'));
 speakModeButton?.addEventListener('click', () => setInteractionMode('speak'));
-typeModeButton?.addEventListener('click', () => setInteractionMode('type'));
 buttonModeButton?.addEventListener('click', () => setInteractionMode('button'));
 
 typeComposer?.addEventListener('submit', async event => {
