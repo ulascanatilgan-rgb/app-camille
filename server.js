@@ -29,7 +29,6 @@ const ANAM_API_BASE = 'https://api.anam.ai/v1';
  // ECL's published character IDs stay fixed; session output language is selected separately.
 const ECL_PERSONAS = Object.freeze({
   emma: { name: 'Emma', personaId: 'dfaf9983-7b1c-4f02-a51b-d536625e0765' },
-  charlotte: { name: 'Charlotte', personaId: '06768d11-b37e-4b11-ab7f-c59660a33f10' },
   louis: { name: 'Louis', personaId: '50a21ccf-fddf-444a-b303-8ac067bd6be2' }
 });
 function selectedPersona(key) {
@@ -352,7 +351,7 @@ function safeAnamError(error) {
 // OpenAI Voice Only WebRTC. The OPENAI_API_KEY never leaves the Railway server.
 // Unlike /anam-session this route does NOT request or create an Anam session.
 const ECL_REALTIME_MODEL = process.env.ECL_REALTIME_MODEL || 'gpt-realtime-2.1-mini';
-const ECL_OPENAI_VOICES = Object.freeze({ emma:'marin', charlotte:'shimmer', louis:'cedar' });
+const ECL_OPENAI_VOICES = Object.freeze({ emma:'marin', louis:'cedar' });
 const voiceStartAttempts = new Map();
 app.post('/ecl-realtime-call', async (req, res) => {
   res.setHeader('Cache-Control','no-store');
@@ -975,7 +974,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`ECL — Emma, Charlotte & Louis ready at http://localhost:${port}`);
+  console.log(`Emma Louise ready at http://localhost:${port}`);
   // Fetch the actual, account-specific avatar photos when Anam exposes them.
   // This enriches the PWA icon without delaying first conversation startup.
   void refreshAnamEclArtwork(process.env.ANAM_API_KEY, ECL_PERSONAS)
