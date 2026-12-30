@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const NAMES = ['emma', 'charlotte', 'louis'];
+const NAMES = ['emma', 'louis'];
 const PHOTO_DIR = path.join(ROOT, 'ecl-avatar-image');
 const sizes = [
   ['icon-192.png', 192],
@@ -37,11 +37,11 @@ function portraitArtwork(key,buf) {
 }
 
 async function composeIcon(photoMap, size) {
-  // 512px composition keeps three photographic portraits visible even at
-  // 192px. ECL name stays in a contrasting footer like a native app mark.
+  // Two photographic portraits and a clear Emma Louise wordmark. Only
+  // the generated icon changes; historical photos/files are not deleted.
   const width = 512;
-  const panelWidth=146, panelHeight=336, panelY=47;
-  const panelXs=[27,183,339];
+  const panelWidth=199, panelHeight=330, panelY=47;
+  const panelXs=[47,266];
   const images=await Promise.all(NAMES.map((key,i)=>
     sharp(photoMap[key]).rotate().resize(panelWidth,panelHeight,{fit:'cover',position:'centre'})
       .png().toBuffer().then(input=>({input,left:panelXs[i],top:panelY}))
@@ -50,7 +50,7 @@ async function composeIcon(photoMap, size) {
     <rect width="512" height="512" rx="96" fill="#1e1e1c"/>
     <rect x="15" y="17" width="482" height="477" rx="65" fill="#292723"/>
     <text x="256" y="459" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
-      font-size="67" font-weight="700" letter-spacing="13" fill="#f8f2e8">ECL</text>
+      font-size="49" font-weight="700" letter-spacing="1" fill="#f8f2e8">Emma Louise</text>
   </svg>`);
   const composed=await sharp(background).composite(images).png().toBuffer();
   return sharp(composed).resize(size,size).png().toBuffer();
@@ -133,7 +133,7 @@ async function findAnamPhoto(apiKey,personaId) {
 }
 
 // Image retrieval is optional. When Anam makes actual preview pictures
-// available, all three profile crops and home-screen icons replace fallbacks
+// available, both current avatar crops and home-screen icons replace fallbacks
 // automatically. Never display a fictional portrait as the real avatar.
 export async function refreshAnamEclArtwork(apiKey,personas) {
   if(!apiKey)return [];
