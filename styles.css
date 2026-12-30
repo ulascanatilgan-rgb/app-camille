@@ -7072,3 +7072,82 @@ body.talk-immersive #talkPage .last-user-text{
   }
   #newsPage #newsUploadStatus:not([hidden]){padding:9px 11px}
 }
+
+
+/* Emma Louise v71 — two avatars, three tabs, one video provider, two input modes.
+   The former Articles/Song data and their modules stay intact but unexposed. */
+:root{
+  --ecl-header-height:140px;
+  --ecl-provider-height:0px;
+}
+.topbar{
+  grid-template-rows:38px 44px 46px!important;
+  height:var(--ecl-header-height)!important;
+  min-height:var(--ecl-header-height)!important;
+}
+.ecl-brand.center-brand .ecl-wordmark{
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:15px!important;
+  font-weight:780!important;
+  letter-spacing:-.03em!important;
+  white-space:nowrap!important;
+  color:#242d2a!important;
+}
+#personaPicker.persona-picker{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  min-width:190px!important;
+  max-width:245px!important;
+}
+#studyNav{
+  gap:12px!important;
+}
+.conversation-provider-strip,
+#conversationProvider,
+#providerVoiceButton,
+#providerVideoButton{
+  display:none!important;
+}
+#talkPage #typeComposer,
+#talkPage #typeModeButton{
+  display:none!important;
+}
+#talkPage .interaction-mode-bar,
+#talkPage .controls .interaction-mode-bar,
+body.talk-immersive #talkPage .interaction-mode-bar,
+body.talk-immersive #talkPage .controls .interaction-mode-bar{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:min(295px,100%)!important;
+  max-width:100%!important;
+}
+body.talk-immersive #talkPage .interaction-mode-bar{
+  width:min(210px,100%)!important;
+}
+@media(max-width:760px){
+  :root{
+    --ecl-header-height:137px;
+    --ecl-provider-height:0px;
+  }
+  .topbar{
+    height:var(--ecl-header-height)!important;
+    min-height:var(--ecl-header-height)!important;
+    grid-template-rows:36px 43px 46px!important;
+  }
+  .ecl-brand.center-brand .ecl-wordmark{
+    font-size:13px!important;
+  }
+  #personaPicker.persona-picker{
+    min-width:155px!important;
+    max-width:205px!important;
+  }
+  #studyNav{gap:9px!important;}
+  #talkPage .interaction-mode-bar,
+  #talkPage .controls .interaction-mode-bar{
+    width:min(245px,100%)!important;
+  }
+}
+@media(max-width:360px){
+  .ecl-brand.center-brand .ecl-wordmark{font-size:12px!important;}
+  #personaPicker.persona-picker{min-width:145px!important;}
+}
