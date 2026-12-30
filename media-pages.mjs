@@ -873,8 +873,11 @@ export function initMediaPages({getLanguage,getTalkWords}){
   makeOption($('songTheme'),THEMES.map(x=>[x,x]));
   makeOption($('clipTheme'),THEMES.map(x=>[x,x]));
   makeOption($('songGenre'),['Pop','Acoustic','Indie','Hip-hop','Jazz','Electronic','Ballad'].map(x=>[x,x]));
-  makeOption($('clipPersona'),Object.entries(NAMES));
-  $('clipPersona').value=localStorage.getItem('ecl.selectedPersona.v1')||'emma';
+  // Keep the Charlotte name in NAMES for previously saved Clip metadata.
+  // New Clips can only be recorded with Emma or Louis.
+  makeOption($('clipPersona'),[['emma','Emma'],['louis','Louis']]);
+  const storedClipPersona=localStorage.getItem('ecl.selectedPersona.v1');
+  $('clipPersona').value=storedClipPersona==='louis'?'louis':'emma';
   restoreClipWorkspace();
   $('songRunButton').addEventListener('click',makeSong);
   $('clipVideosTab').addEventListener('click',()=>setClipView('clips'));
