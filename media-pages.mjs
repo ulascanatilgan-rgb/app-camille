@@ -95,20 +95,23 @@ export function initMediaPages({getLanguage,getTalkWords}){
     const words=safeWords(getTalkWords,getLanguage());
     return words.slice(-count).reverse();
   };
+  // Only Mix/Clips reads this pool. Song and all saved word stores stay as-is.
+  const clipTalkWords=()=>safeWords(getTalkWords,getLanguage())
+    .filter(word=>word.source==='Talk');
   function showInventory(){
-    const words=sourceWords(20),universe=safeWords(getTalkWords,getLanguage());
+    const words=sourceWords(20),universe=clipTalkWords();
     status('songWordsInfo',words.length+' saved '+langName()+' words available · '+Math.min(words.length,20)+' used for drafts');
-    status('clipWordsInfo',universe.length+' learned '+langName()+' words from Talk + Articles · Mix to choose up to 20');
+    status('clipWordsInfo',universe.length+' learned '+langName()+' words from Talk · Mix up to 40');
     status('clipUniverseCount',universe.length+' words  ⌄');
   }
   function renderClipWordUniverse(){
     const list=$('clipAllWords');list.replaceChildren();
     const search=wordKey($('clipWordsSearch').value);
-    const words=safeWords(getTalkWords,getLanguage()).sort((a,b)=>a.word.localeCompare(b.word,getLanguage()));
+    const words=clipTalkWords().sort((a,b)=>a.word.localeCompare(b.word,getLanguage()));
     const filtered=words.filter(w=>!search||wordKey(w.word).includes(search)||wordKey(w.english).includes(search));
     if(!filtered.length){
       const empty=document.createElement('p');empty.className='media-hint';
-      empty.textContent=words.length?'No matching words.':'No saved words yet. Learn words in Talk or Articles.';
+      empty.textContent=words.length?'No matching words.':'No saved Talk words yet.';
       list.append(empty);return;
     }
     const fragment=document.createDocumentFragment();
@@ -123,10 +126,10 @@ export function initMediaPages({getLanguage,getTalkWords}){
   }
   function renderClipSelection(){
     const chosen=$('clipSelectedWords');chosen.replaceChildren();
-    const universe=safeWords(getTalkWords,getLanguage());
+    const universe=clipTalkWords();
     status('clipSelectionInfo',selectedClipWords.length
-      ?selectedClipWords.length+' selected of '+universe.length+' learned words · Press Mix for a different set'
-      :'Press Mix to select up to 20 random words from Talk and Articles.');
+      ?selectedClipWords.length+' selected · '+universe.length+' learned Talk words · Mix to reshuffle'
+      :'Press Mix to choose up to 40 random words learned in Talk.');
     const fragment=document.createDocumentFragment();
     for(const [i,w] of selectedClipWords.entries()){
       const item=document.createElement('span');item.className='clip-selected-chip';
@@ -151,8 +154,9 @@ export function initMediaPages({getLanguage,getTalkWords}){
   function restoreClipWorkspace(){
     const lang=getLanguage(),pool=safeWords(getTalkWords,lang);
     const known=new Map(pool.map(w=>[wordKey(w.word),w]));
+    // Do not discard earlier 20-word selections or older Article-based drafts.
     selectedClipWords=read('clip.selection',lang,[]).map(w=>
-      known.get(wordKey(w.word))||(w?.word&&w?.english?w:null)).filter(Boolean).slice(0,20);
+      known.get(wordKey(w.word))||(w?.word&&w?.english?w:null)).filter(Boolean).slice(0,40);
     const draft=read('clip.draft',lang,null);
     const signature=words=>words.map(w=>wordKey(w.word)).join('|');
     // Keep legacy drafts safely in localStorage, but never run a draft
@@ -173,9 +177,9 @@ export function initMediaPages({getLanguage,getTalkWords}){
   }
   function mixClipWords(){
     if(preparingClip||saving)return;
-    const pool=safeWords(getTalkWords,getLanguage());
+    const pool=clipTalkWords();
     if(!pool.length){
-      status('clipStatus','Learn words in Talk or News, then return to Clips.');return;
+      status('clipStatus','Learn words in Talk, then return to Clips.');return;
     }
     const old=selectedClipWords.map(w=>wordKey(w.word)).sort().join('|');
     let fresh=[];
@@ -186,13 +190,13 @@ export function initMediaPages({getLanguage,getTalkWords}){
         const j=Math.floor(Math.random()*(i+1));
         [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
       }
-      fresh=shuffled.slice(0,20);
-      if(pool.length<=20||fresh.map(w=>wordKey(w.word)).sort().join('|')!==old)break;
+      fresh=shuffled.slice(0,40);
+      if(pool.length<=40||fresh.map(w=>wordKey(w.word)).sort().join('|')!==old)break;
     }
     selectedClipWords=fresh;
     write('clip.selection',getLanguage(),selectedClipWords);
     invalidateClipDraft();
-    status('clipStatus',fresh.length+' words selected. Press Prepare to write a 1-minute script.');
+    status('clipStatus',fresh.length+' Talk words selected. Prepare writes a calm ~1-minute script using a natural selection.');
   }
   async function prepareClipScript(){
     if(preparingClip||saving||!selectedClipWords.length)return;
