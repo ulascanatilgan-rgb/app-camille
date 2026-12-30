@@ -1,4 +1,4 @@
-const CACHE = 'ecl-photo-articles-v70';
+const CACHE = 'emma-louise-v71';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -7,7 +7,6 @@ const STATIC_ASSETS = [
   '/manifest.webmanifest',
   '/emma-portrait.jpg',
   '/ecl-avatar-image/emma.jpg',
-  '/ecl-avatar-image/charlotte.jpg',
   '/ecl-avatar-image/louis.jpg',
   '/icon-192.png',
   '/icon-512.png',
