@@ -1,4 +1,4 @@
-const CACHE = 'emma-louise-v71';
+const CACHE = 'emma-louise-clips-v72';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
